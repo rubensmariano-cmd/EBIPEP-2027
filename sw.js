@@ -1,4 +1,4 @@
-const CACHE = "ebipep-2027-v1";
+const CACHE = "ebipep-2027-v2";
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
