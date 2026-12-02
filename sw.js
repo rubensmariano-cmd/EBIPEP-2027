@@ -1,0 +1,64 @@
+const CACHE = "ebipep-2027-v1";
+
+self.addEventListener("install", function (event) {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return cache.addAll([
+        "./",
+        "./index.html",
+        "./manifest.webmanifest",
+        "./icon-192.png",
+        "./icon-512.png",
+        "./apple-touch-icon.png",
+        "./logo.jpeg",
+        "./capa-fundo.jpg",
+        "./porta-adultos.jpg",
+        "./porta-criancas.jpg"
+      ]);
+    })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) {
+        return caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+
+  var isDoc = req.mode === "navigate" || (req.destination === "document");
+
+  if (isDoc) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match("./index.html").then(function (cached) {
+          return cached || caches.match(req);
+        });
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(function (cached) {
+      if (cached) return cached;
+      return fetch(req).then(function (res) {
+        return res;
+      }).catch(function () {
+        return caches.match("./index.html");
+      });
+    })
+  );
+});

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EBIPEP · 2027</title>
+<meta name="theme-color" content="#0c1210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EBIPEP 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<style>
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --radius: 22px;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .35s ease, color .35s ease;
+}
+button, a { font: inherit; color: inherit; }
+.view { display: none; min-height: 100dvh; padding: calc(18px + var(--safe-t)) 18px calc(28px + var(--safe-b)); }
+.view.on { display: block; }
+.wrap { max-width: 430px; margin: 0 auto; }
+
+/* HOME — capa */
+body.tema-home { --ink: #f7f1e6; --muted: #d9c9a8; --bg: #0c1210; background: #0c1210; }
+#view-home {
+  padding: 0;
+  background:
+    linear-gradient(180deg, rgba(8,12,10,.25) 0%, rgba(8,12,10,.15) 28%, rgba(8,12,10,.72) 62%, #0c1210 100%),
+    url("capa-fundo.jpg") center 30% / cover no-repeat;
+}
+#view-home .wrap {
+  min-height: 100dvh;
+  padding: calc(22px + var(--safe-t)) 18px calc(28px + var(--safe-b));
+  display: flex; flex-direction: column;
+}
+.selo {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(12,16,14,.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232,210,150,.28);
+  border-radius: 999px;
+  padding: 7px 14px 7px 7px;
+  width: max-content;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.selo img {
+  width: 42px; height: 42px; border-radius: 50%;
+  object-fit: cover;
+}
+.selo small { display: block; letter-spacing: .22em; text-transform: uppercase; font-size: .62rem; color: #e8d296; }
+.selo b { font-size: .95rem; font-weight: 650; }
+.capa-meio { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 18vh; }
+.capa-linha {
+  width: 42px; height: 2px; background: #e8d296; margin: 0 0 16px;
+  border-radius: 2px;
+}
+.home-title {
+  font-family: var(--serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.12;
+  margin: 0 0 10px;
+  text-shadow: 0 8px 28px rgba(0,0,0,.45);
+}
+.home-sub { color: var(--muted); margin-bottom: 22px; max-width: 22em; font-size: .95rem; }
+.portas { display: grid; gap: 12px; }
+.porta {
+  display: grid; grid-template-columns: 92px 1fr;
+  text-decoration: none;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 108px;
+  background: rgba(18,16,14,.55);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 16px 36px rgba(0,0,0,.32);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.porta img { width: 92px; height: 100%; object-fit: cover; display: block; }
+.porta .txt { padding: 14px 16px 14px 14px; display: flex; flex-direction: column; justify-content: center; }
+.porta h2 { font-family: var(--serif); font-size: 1.28rem; margin: 4px 0 4px; }
+.porta p { opacity: .86; font-size: .82rem; line-height: 1.35; }
+.porta .tag {
+  display: inline-block; font-size: .62rem; letter-spacing: .16em;
+  text-transform: uppercase; color: #e8d296;
+}
+.p-kids .tag { color: #c8e8c2; }
+.nota {
+  margin-top: 16px; font-size: .75rem; color: rgba(217,201,168,.75); text-align: center;
+}
+
+/* APP CHROME */
+.top {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 18px;
+}
+.top a, .top button {
+  appearance: none; border: 0; background: var(--chip);
+  border-radius: 999px; padding: .45rem .8rem;
+  text-decoration: none; cursor: pointer;
+  font-size: .86rem;
+}
+.top .grow { flex: 1; }
+.top .tipo { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  line-height: 1.15;
+  margin: .2rem 0 .45rem;
+}
+.hero p { color: var(--muted); }
+.grid { display: grid; gap: 12px; margin-top: 22px; }
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px; align-items: center;
+}
+.num {
+  width: 46px; height: 46px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--navy); color: #fff;
+  font-weight: 700;
+}
+.num small { display: block; font-size: .58rem; letter-spacing: .08em; opacity: .8; font-weight: 600; }
+.card h3 { font-size: 1.02rem; }
+.card p { font-size: .82rem; color: var(--muted); }
+.go { opacity: .45; font-size: 1.3rem; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.chip {
+  background: var(--chip); border-radius: 999px;
+  padding: .35rem .75rem; font-size: .78rem; color: var(--muted);
+}
+.ref {
+  appearance: none; border: 0; cursor: pointer;
+  background: transparent; color: var(--verse);
+  font-weight: 650; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ADULTOS */
+body.tema-adultos {
+  --ink: #1c1915;
+  --muted: #6b6258;
+  --bg: #ebe4d6;
+  --paper: #fbf7ef;
+  --chip: #e3d9c8;
+  --navy: #243044;
+  --verse: #8a4b12;
+  --shadow: 0 10px 28px rgba(36, 28, 18, .08);
+  background:
+    radial-gradient(900px 480px at 100% 0%, #dfd2b8 0%, transparent 50%),
+    #ebe4d6;
+}
+body.tema-adultos .hero h1 { color: #243044; }
+
+/* CRIANÇAS */
+body.tema-kids {
+  --ink: #1e2a22;
+  --muted: #5d6b62;
+  --bg: #eef6ee;
+  --paper: #fffdf8;
+  --chip: #dceee0;
+  --navy: #1b5e40;
+  --verse: #1b5e40;
+  --shadow: 0 10px 28px rgba(27, 94, 64, .10);
+  background:
+    radial-gradient(900px 480px at 0% 0%, #fff4cc 0%, transparent 46%),
+    #eef6ee;
+}
+body.tema-kids .hero h1 { color: #1b5e40; }
+body.tema-kids .num { background: #1b5e40; }
+
+
+.badge { display:inline-block; background: var(--chip); color: var(--navy); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; padding:.3rem .7rem; border-radius:999px; font-weight:700; }
+.subtitle { color: var(--muted); }
+.hint { color: var(--muted); font-size:.9rem; margin-top:.35rem; }
+.meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+.meta-grid .card { display:block; padding:12px 14px; grid-template-columns:none; }
+.meta-grid h2 { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color: var(--muted); margin-bottom:.35rem; }
+article p { margin:.7rem 0; }
+h2.sec { font-family: var(--serif); font-size:1.18rem; margin:1.15rem 0 .4rem; color: var(--navy); }
+blockquote { margin:.8rem 0; padding:.7rem .9rem; background: var(--chip); border-radius:14px; }
+.pager { display:flex; gap:8px; flex-wrap:wrap; margin-top:22px; }
+.top-link { appearance:none; border:0; background: var(--chip); border-radius:999px; padding:.45rem .8rem; text-decoration:none; font-size:.86rem; color: inherit; }
+.saiba { background: var(--chip); border-left:4px solid var(--navy); border-radius:14px; padding:.9rem 1rem; margin:1rem 0; }
+.saiba h2 { font-size:.95rem; margin-bottom:.35rem; }
+.saiba p { margin:0; font-size:.9rem; }
+
+/* demo aula */
+.aula p { margin: .7rem 0; }
+.aula .saiba {
+  background: var(--chip);
+  border-left: 4px solid var(--navy);
+  border-radius: 14px;
+  padding: .9rem 1rem;
+  margin: 1rem 0;
+}
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(12,10,8,.55);
+  z-index: 20; padding: 18px;
+}
+.overlay.on { display: grid; place-items: end center; }
+.sheet {
+  background: var(--paper); color: var(--ink);
+  width: min(430px, 100%);
+  border-radius: 22px 22px 16px 16px;
+  padding: 16px 16px calc(16px + var(--safe-b));
+  max-height: 78dvh; overflow: auto;
+  position: relative;
+}
+.sheet h2 { font-family: var(--serif); margin-bottom: .6rem; }
+.x {
+  position: sticky; top: 0; float: right;
+  border: 0; background: var(--navy); color: #fff;
+  width: 36px; height: 36px; border-radius: 50%;
+  cursor: pointer; font-size: 1.1rem;
+}
+.demo { font-size: .8rem; color: var(--muted); margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body class="tema-home">
+<section class="view on" id="view-home">
+  <div class="wrap">
+    <div class="selo">
+      <img src="logo.jpeg" alt="EBIPEP">
+      <div><small>Escola bíblica</small><b>EBIPEP · 2027</b></div>
+    </div>
+    <div class="capa-meio">
+      <div class="capa-linha"></div>
+      <h1 class="home-title">A Palavra,<br>bem de perto.</h1>
+      <p class="home-sub">Um app, duas formas de ler. Toque na sua porta.</p>
+      <div class="portas">
+        <a class="porta p-adultos" href="#adultos">
+          <img src="porta-adultos.jpg" alt="">
+          <div class="txt">
+            <span class="tag">Jovens e adultos</span>
+            <h2>Estudo sereno</h2>
+            <p>Papel, ouro e a ARC no toque.</p>
+          </div>
+        </a>
+        <a class="porta p-kids" href="#criancas">
+          <img src="porta-criancas.jpg" alt="">
+          <div class="txt">
+            <span class="tag">Crianças</span>
+            <h2>Crianças</h2>
+            <p>Aulas 25 a 36 · verso ARC no toque.</p>
+          </div>
+        </a>
+      </div>
+      <p class="nota">EBIPEP 2027 · o app de 2026 (1 a 24) não mudou</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-adultos">
+  <div class="wrap">
+    <div class="top">
+      <a href="#inicio">Início</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="tipo">Jovens e adultos</div>
+      <h1>Trilhas</h1>
+      <p>Em 2027 cada etapa ganha este visual. Lições entram depois.</p>
+    </header>
+    <div class="chip-row">
+      <span class="chip">PWA no mesmo celular</span>
+      <span class="chip">Versículo ARC</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="#aula-adultos">
+        <div class="num"><small>Ex.</small><b>1</b></div>
+        <div><h3>Exemplo de aula</h3><p>Toque para ver o texto e o verso</p></div>
+        <span class="go">›</span>
+      </a>
+      <div class="card">
+        <div class="num"><small>—</small><b>2</b></div>
+        <div><h3>Próximas etapas</h3><p>Dons, Batismo e as novas séries</p></div>
+        <span class="go">·</span>
+      </div>
+    </div>
+    <p class="demo">Rascunho · sem calendário ainda</p>
+  </div>
+</section>
+
+<section class="view" id="view-criancas">
+  <div class="wrap">
+    <div class="top">
+      <a href="#inicio">Início</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="tipo">Crianças · 2027</div>
+      <h1>A vida de Jesus</h1>
+      <p>Aulas 25 a 36 · toque no azul para a ARC.</p>
+    </header>
+    <div class="grid">
+      <a class="card" href="#crianca-25">
+        <div class="num"><small>Aula</small><b>25</b></div>
+        <div><h3>Os que ouvem e os que agem</h3><p>A parábola do semeador · Mt 13:3-9</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-26">
+        <div class="num"><small>Aula</small><b>26</b></div>
+        <div><h3>Um Reino de igualdade</h3><p>O primeiro e o último · Mt 20:16</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-27">
+        <div class="num"><small>Aula</small><b>27</b></div>
+        <div><h3>Os ricos e o Reino</h3><p>O jovem rico · Mc 10:23-25</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-28">
+        <div class="num"><small>Aula</small><b>28</b></div>
+        <div><h3>Oração</h3><p>O Pai-Nosso · Mt 6:9-13</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-29">
+        <div class="num"><small>Aula</small><b>29</b></div>
+        <div><h3>Mais sobre oração</h3><p>Fariseu e publicano · Lc 18:10-14</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-30">
+        <div class="num"><small>Aula</small><b>30</b></div>
+        <div><h3>O ensino de Jesus para uma vida correta</h3><p>Ame os inimigos · Mt 5:43-44</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-31">
+        <div class="num"><small>Aula</small><b>31</b></div>
+        <div><h3>Quem é o meu próximo?</h3><p>O bom samaritano · Lc 10:25-37</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-32">
+        <div class="num"><small>Aula</small><b>32</b></div>
+        <div><h3>Pessoas que Jesus conheceu</h3><p>A samaritana · Jo 4:10</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-33">
+        <div class="num"><small>Aula</small><b>33</b></div>
+        <div><h3>Mais pessoas que Jesus conheceu</h3><p>Zaqueu · Lc 19:8-10</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-34">
+        <div class="num"><small>Aula</small><b>34</b></div>
+        <div><h3>A receptividade de Deus</h3><p>O pai amoroso · Lc 15:20-24</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-35">
+        <div class="num"><small>Aula</small><b>35</b></div>
+        <div><h3>Quem é Jesus?</h3><p>A confissão de Pedro · Mt 16:15-16</p></div>
+        <span class="go">›</span>
+      </a>
+      <a class="card" href="#crianca-36">
+        <div class="num"><small>Aula</small><b>36</b></div>
+        <div><h3>Jesus se descreve</h3><p>Eu sou o pão, a luz, o caminho</p></div>
+        <span class="go">›</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-aula-adultos">
+  <div class="wrap">
+    <div class="top">
+      <a href="#adultos">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="tipo">Aula exemplo</div>
+      <h1>Ler com folga</h1>
+      <p>Título em serifa · corpo largo · verso em cobre</p>
+    </header>
+    <article class="aula">
+      <p>O texto dos jovens e adultos fica neste papel creme. Pouca cor, muita leitura.</p>
+      <p>O versículo abre no mesmo gesto de hoje: <button type="button" class="ref" data-open>João 1:1-5</button></p>
+      <div class="saiba"><strong>Nota</strong><p>Caixas laterais discretas, sem poluir a página.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-25">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 25 · Crianças</div>
+      <h1>Os que ouvem e os que agem</h1>
+      <p class="subtitle">A parábola do semeador</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="mt1339">Mateus 13:3-9</button></p></div>
+      <div class="card"><h2>Explicação</h2><p><button type="button" class="ref" data-ref="mt1323">Mateus 13:23</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>A parábola do semeador: Mateus 13 · Marcos 4 · Lucas 8</p></div>
+      <p>Jesus disse que as pessoas que ouvem sobre o Reino reagem de maneiras diferentes. Esta história ajuda a explicar o que ele quis dizer.</p>
+      <h2 class="sec">A parábola do semeador</h2>
+      <p>Um homem saiu a semear. Parte da semente caiu no caminho, e as aves comeram. Outra caiu em pedregais: nasceu logo, mas o sol queimou as plantas. Outra caiu entre espinhos, que sufocaram. A que caiu em boa terra deu a cem, sessenta e trinta. Quem tem ouvidos para ouvir, ouça. <button type="button" class="ref" data-ref="mt1339">Mateus 13:3-9</button></p>
+      <p>Jesus explicou aos discípulos: a semente é a palavra do Reino. Há quem ouve e não entende. Há quem ouve com alegria, mas desiste na dificuldade. Há quem deixa as preocupações e as riquezas sufocarem. E há quem ouve, entende e dá fruto. <button type="button" class="ref" data-ref="mt1323">Mateus 13:23</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-24">‹ Aula 24</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-26">Aula 26 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-26">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 26 · Crianças</div>
+      <h1>Um Reino de igualdade</h1>
+      <p class="subtitle">O primeiro e o último · servir</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="mt2016">Mateus 20:16</button></p></div>
+      <div class="card"><h2>A lei</h2><p><button type="button" class="ref" data-ref="dt171720">Deuteronômio 17:17-20</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2>
+      <p>As leis antigas: Deuteronômio 17 · O primeiro e o último: Mateus 20 · Os lugares numa festa: Lucas 14 · Os filhos do trovão: Marcos 10 · Mateus 20 · O mais importante no Reino: Mateus 18 · Marcos 9 · Lucas 9</p></div>
+      <p>O que Jesus afirma sobre o Reino pode, às vezes, ser surpreendente. Os cristãos creem que Deus é generoso e trata as pessoas com igualdade. Quem não gosta disso costuma ser quem se acha melhor do que os outros.</p>
+      <h2 class="sec">As leis antigas</h2>
+      <p>A ideia de que todas as pessoas são iguais aos olhos de Deus não era nova. O rei de Israel deveria ter uma cópia da lei, lê-la todos os dias e não se achar mais do que os outros. <button type="button" class="ref" data-ref="dt171720">Deuteronômio 17:17-20</button></p>
+      <h2 class="sec">O primeiro e o último</h2>
+      <p>Um homem rico tinha uma plantação de uvas. De manhã cedo contratou trabalhadores por uma moeda de prata ao dia. Às nove, ao meio-dia, às três e às cinco, contratou mais gente, prometendo um salário justo.</p>
+      <p>Às seis, o trabalho terminou. Os da última hora receberam uma moeda. Os que trabalharam o dia todo também. Eles resmungaram. O dono: “Eu não fui injusto. Você concordou com uma moeda. Quero dar ao último o mesmo que dei a você. Não tenho o direito de fazer o que quero com o meu dinheiro?”</p>
+      <p>Jesus terminou: os primeiros serão os últimos, e os últimos serão os primeiros. <button type="button" class="ref" data-ref="mt2016">Mateus 20:16</button></p>
+      <h2 class="sec">Os lugares numa festa</h2>
+      <p>Jesus viu os convidados escolhendo os melhores lugares. Alertou: talvez alguém mais importante tenha sido convidado, e você terá de ir para o último lugar. “Quando você for convidado, sente-se no último lugar. Assim quem o convidou vai dizer: amigo, venha para um lugar melhor.” Quem se exalta será humilhado; quem se humilha será exaltado. <button type="button" class="ref" data-ref="lc14811">Lucas 14:8-11</button></p>
+      <h2 class="sec">Os filhos do trovão</h2>
+      <p>A mãe de Tiago e João pediu a Jesus que pusesse os filhos numa posição de poder. Jesus disse que só Deus decide isso. Os outros discípulos ficaram zangados. Jesus alertou:</p>
+      <blockquote>Entre vós não será assim… quem quiser ser grande será vosso serviçal… o Filho do Homem não veio para ser servido, mas para servir e dar a sua vida. <button type="button" class="ref" data-ref="mc104345">Marcos 10:43-45</button></blockquote>
+      <h2 class="sec">O maior no Reino</h2>
+      <p>Os discípulos perguntaram quem era o mais importante. Jesus pôs uma criança na frente deles: quem se humilha como esta criança é o maior no Reino. <button type="button" class="ref" data-ref="mt184">Mateus 18:4</button></p>
+      <div class="saiba"><h2>Todos iguais</h2>
+      <p>Por causa desse ensino, muitos cristãos preferem chamar uns aos outros simplesmente de irmã ou irmão. Ninguém na igreja deve parecer mais importante do que o outro.</p></div>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-25">‹ Aula 25</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-27">Aula 27 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-27">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 27 · Crianças</div>
+      <h1>Os ricos e o Reino</h1>
+      <p class="subtitle">O jovem rico · o insensato · não se preocupe</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="mt61921">Mateus 6:19-21</button></p></div>
+      <div class="card"><h2>Camelo</h2><p><button type="button" class="ref" data-ref="mc102325">Marcos 10:23-25</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2>
+      <p>Quem é feliz?: Lucas 6 · Mateus 5 · Amigos ricos: Lucas 8 · O jovem rico: Marcos 10 · Mateus 19 · Lucas 18 · Uma parábola sobre as riquezas: Lucas 12 · Não se preocupe: Mateus 6 · Lucas 12</p></div>
+      <p>Uma pessoa rica pode entrar no Reino de Deus? Não tão facilmente, diz Jesus. As riquezas podem desviar das coisas que têm valor eterno.</p>
+      <blockquote>Não ajunteis tesouros na terra… ajuntai tesouros no céu… onde estiver o vosso tesouro, aí estará também o vosso coração. <button type="button" class="ref" data-ref="mt61921">Mateus 6:19-21</button></blockquote>
+      <h2 class="sec">Quem é feliz?</h2>
+      <p>Jesus disse: felizes os pobres, pois o Reino é de vocês. Felizes os que agora têm fome, pois vão ter fartura. Felizes os que agora choram, pois vão rir. Ai de vocês que agora são ricos, pois já tiveram a vida boa. Ai dos que agora têm tudo, pois vão passar fome. Ai dos que agora riem, pois vão chorar. <button type="button" class="ref" data-ref="lc620212425">Lucas 6:20-21,24-25</button></p>
+      <h2 class="sec">Amigos ricos de Jesus</h2>
+      <p>Entre os seguidores havia pessoas ricas. Lucas fala de um grupo de mulheres, como Joana e Susana, que usaram o próprio dinheiro para ajudar Jesus e os discípulos a continuar a obra.</p>
+      <h2 class="sec">O jovem rico</h2>
+      <p>Um jovem rico perguntou o que fazer para ter a vida eterna. Já cumpria os mandamentos. Jesus: venda tudo, dê aos pobres e siga-me. O jovem não se sentiu capaz. Até os discípulos ficaram chocados. Jesus:</p>
+      <blockquote>Como é difícil os ricos entrarem no Reino de Deus! É mais difícil um rico entrar no Reino do que um camelo passar pelo fundo de uma agulha. <button type="button" class="ref" data-ref="mc102325">Marcos 10:23-25</button></blockquote>
+      <h2 class="sec">Uma parábola sobre riquezas</h2>
+      <p>Um homem rico teve grande colheita e não tinha depósitos. “Vou derrubar os velhos e construir outros maiores. Depois direi: descanse, coma, beba e alegre-se.” Naquela noite ele morreu. A riqueza não lhe ajudou em nada: era rico neste mundo, mas não nas coisas que interessam a Deus. <button type="button" class="ref" data-ref="lc121621">Lucas 12:16-21</button></p>
+      <h2 class="sec">Não se preocupe</h2>
+      <p>O verdadeiro problema de ser rico, diz Jesus, é que a riqueza leva a se preocupar com o mundo material, em vez das coisas que interessam a Deus.</p>
+      <p>Vejam os passarinhos: não semeiam nem colhem, mas Deus dá a comida. Vejam as flores: não trabalham nem fazem roupas, e ainda assim são mais belas do que qualquer roupa de rei.</p>
+      <p>Ponham em primeiro lugar o Reino de Deus e aquilo que Deus quer, e ele lhes dará todas essas coisas. <button type="button" class="ref" data-ref="mt62533">Mateus 6:25-33</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-26">‹ Aula 26</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-28">Aula 28 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-28">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 28 · Crianças</div>
+      <h1>Oração</h1>
+      <p class="subtitle">O Pai-Nosso · a importância do perdão</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Pai-Nosso</h2><p><button type="button" class="ref" data-ref="mt6913">Mateus 6:9-13</button></p></div>
+      <div class="card"><h2>Lucas</h2><p><button type="button" class="ref" data-ref="lc1124">Lucas 11:2-4</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2>
+      <p>A oração do Senhor: Lucas 11 · Mateus 6 · A importância do perdão: Mateus 18</p></div>
+      <p>Os Evangelhos mostram que Jesus se levantava bem cedo e ia para o campo orar. Os discípulos pediram que os ensinasse a orar, como João Batista havia ensinado os seus. Jesus lhes deu esta oração.</p>
+      <h2 class="sec">A oração do Senhor</h2>
+      <p>É a oração mais usada na fé cristã: o Pai-Nosso, ou Oração do Senhor. Lucas traz uma forma mais curta. Mateus traz a mesma oração com poucas diferenças. Jesus explica que é uma oração curta, mas suficiente.</p>
+      <p>Lucas: <button type="button" class="ref" data-ref="lc1124">Lucas 11:2-4</button></p>
+      <p>Mateus (na ARC já traz o final “teu é o Reino, o poder e a glória”): <button type="button" class="ref" data-ref="mt6913">Mateus 6:9-13</button></p>
+      <h2 class="sec">A importância do perdão</h2>
+      <p>Pedro perguntou: “Senhor, quantas vezes devo perdoar o meu irmão? Sete vezes?” Jesus: não sete, mas setenta vezes sete. <button type="button" class="ref" data-ref="mt182122">Mateus 18:21-22</button></p>
+      <p>O Reino é como um rei que perdoou uma dívida enorme. O empregado, perdoado, saiu e cobrou sem piedade um colega que lhe devia pouco. O rei, ao saber, ficou revoltado: “Você deveria ter pena, como eu tive pena de você.”</p>
+      <p>Jesus terminou: é isso o que o Pai fará se cada um não perdoar, de coração, o seu irmão.</p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-27">‹ Aula 27</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-29">Aula 29 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-29">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 29 · Crianças</div>
+      <h1>Mais sobre oração</h1>
+      <p class="subtitle">Fariseu e publicano · orar em secreto</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="lc181014">Lucas 18:10-14</button></p></div>
+      <div class="card"><h2>Em secreto</h2><p><button type="button" class="ref" data-ref="mt65">Mateus 6:5-6</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2>
+      <p>Confiança: Mateus 7 · Lucas 11 · Como orar: Lucas 18 · Não seja exibido: Mateus 6 · A oração cristã: Filipenses 2</p></div>
+      <p>Jesus deu uma parábola para quem está seguro da própria bondade e despreza os outros. Dois homens foram ao Templo orar: um fariseu, outro cobrador de impostos. O fariseu agradeceu por não ser como os outros. O publicano, de longe, batia no peito: “Ó Deus, tem misericórdia de mim, pecador!” Este voltou justificado, não o outro. <button type="button" class="ref" data-ref="lc181014">Lucas 18:10-14</button></p>
+      <h2 class="sec">Confiança na bondade de Deus</h2>
+      <p>Jesus perguntou se um pai daria uma pedra ao filho que pede pão. Os pais não são perfeitos, mas tentam dar o melhor. Deus é muito mais bondoso: um Pai amoroso que está no céu.</p>
+      <h2 class="sec">Não seja exibido</h2>
+      <p>Algumas pessoas gostavam de ser vistas orando nas esquinas. Jesus disse: entra no teu aposento, fecha a porta, ora ao Pai em secreto. <button type="button" class="ref" data-ref="mt65">Mateus 6:5-6</button></p>
+      <div class="saiba"><h2>A oração cristã</h2>
+      <p>Em algumas igrejas, os crentes dobram o joelho quando o nome de Jesus é mencionado. <button type="button" class="ref" data-ref="fp21011">Filipenses 2:10-11</button></p></div>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-28">‹ Aula 28</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-30">Aula 30 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-30">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 30 · Crianças</div>
+      <h1>O ensino de Jesus para uma vida correta</h1>
+      <p class="subtitle">Amar inimigos · palavras ou ações</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="mt54344">Mateus 5:43-44</button></p></div>
+      <div class="card"><h2>Dois filhos</h2><p><button type="button" class="ref" data-ref="mt212832">Mateus 21:28-32</button></p></div>
+    </div>
+    <article>
+      <p>A boa notícia de que Deus é perdoador é central. Jesus também ensina como viver. Não veio para acabar com a Lei, mas para dar o seu sentido completo. <button type="button" class="ref" data-ref="mt517">Mateus 5:17</button></p>
+      <h2 class="sec">Ame os seus inimigos</h2>
+      <p>Não é só deixar de matar: é não dar lugar à raiva. Não é só se afastar do adultério: é ter relacionamentos puros. Amei os inimigos e orai pelos que vos perseguem. <button type="button" class="ref" data-ref="mt54344">Mateus 5:43-44</button></p>
+      <p>Na cruz, Jesus orou: Pai, perdoa-lhes, porque não sabem o que fazem. <button type="button" class="ref" data-ref="lc2334">Lucas 23:34</button></p>
+      <h2 class="sec">Mãos limpas</h2>
+      <p>Fariseus criticaram os discípulos por comerem sem lavar as mãos. Jesus: o que sai do coração é o que contamina. <button type="button" class="ref" data-ref="mc72022">Marcos 7:20-22</button></p>
+      <h2 class="sec">Palavras ou ações</h2>
+      <p>Um pai mandou dois filhos à vinha. O primeiro disse não, depois foi. O segundo disse sim, e não foi. Qual fez a vontade do pai? O primeiro. <button type="button" class="ref" data-ref="mt212832">Mateus 21:28-32</button></p>
+      <div class="saiba"><h2>A bondade reluz</h2>
+      <p>Pessoas corretas serão como luzes num mundo escuro. Todos verão e louvarão a Deus.</p></div>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-29">‹ Aula 29</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-31">Aula 31 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-31">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 31 · Crianças</div>
+      <h1>Quem é o meu próximo?</h1>
+      <p class="subtitle">O bom samaritano</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="lc102537">Lucas 10:25-37</button></p></div>
+      <div class="card"><h2>As duas leis</h2><p><button type="button" class="ref" data-ref="dt65">Deuteronômio 6:5</button> · <button type="button" class="ref" data-ref="lv1918">Levítico 19:18</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>Ame o seu próximo: Lucas 10 · As leis principais: Deuteronômio 5–6 · Levítico 19 · Êxodo 20</p></div>
+      <p>Um mestre da Lei perguntou o que fazer para herdar a vida eterna. Jesus: o que está escrito? Ele respondeu: amar a Deus e ao próximo. “Faça isso e viverá.” Querendo se desculpar, perguntou: “Mas quem é o meu próximo?”</p>
+      <p>Jesus contou: um homem descia de Jerusalém a Jericó e foi assaltado. Sacerdote e levita passaram de largo. Um samaritano teve pena, tratou as feridas, levou-o à pensão e pagou. “Qual destes três foi o próximo?” — “O que usou de misericórdia.” — “Vai e faze da mesma maneira.” <button type="button" class="ref" data-ref="lc102537">Lucas 10:25-37</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-30">‹ Aula 30</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-32">Aula 32 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-32">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 32 · Crianças</div>
+      <h1>Pessoas que Jesus conheceu</h1>
+      <p class="subtitle">A samaritana · a mulher perdoada</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Poço</h2><p><button type="button" class="ref" data-ref="jo410">João 4:10</button></p></div>
+      <div class="card"><h2>Sem pedra</h2><p><button type="button" class="ref" data-ref="jo81711">João 8:7,10-11</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>A mulher de Samaria: João 4 · A mulher de má fama: Lucas 7 · Quem nunca pecou?: João 8</p></div>
+      <p>Jesus recebeu todo tipo de pessoa. Samaritanos e judeus se odiavam. Em Sicar, ele pediu água a uma mulher samaritana. Ela ficou chocada. Ele falou da água da vida. <button type="button" class="ref" data-ref="jo410">João 4:10</button></p>
+      <p>E disse: vem a hora em que os verdadeiros adoradores adorarão o Pai em espírito e em verdade. <button type="button" class="ref" data-ref="jo423">João 4:23</button></p>
+      <h2 class="sec">Quem nunca pecou?</h2>
+      <p>Mestres e fariseus trouxeram uma mulher apanhada em adultério. Jesus: quem estiver sem pecado atire a primeira pedra. Um por um, saíram. “Ninguém te condenou? … Nem eu também te condeno; vai-te e não peques mais.” <button type="button" class="ref" data-ref="jo81711">João 8:7,10-11</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-31">‹ Aula 31</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-33">Aula 33 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-33">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 33 · Crianças</div>
+      <h1>Mais pessoas que Jesus conheceu</h1>
+      <p class="subtitle">Zaqueu · o oficial romano</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="lc19810">Lucas 19:8-10</button></p></div>
+      <div class="card"><h2>Fé</h2><p><button type="button" class="ref" data-ref="mt811">Mateus 8:11</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>O cobrador de impostos: Lucas 19 · O oficial romano: Mateus 8 · Lucas 7</p></div>
+      <p>Em Jericó, Zaqueu, chefe dos cobradores, era baixo e subiu numa figueira para ver Jesus. Jesus: “Zaqueu, desce depressa, pois hoje preciso ficar na tua casa.” A multidão resmungou. Zaqueu prometeu dar metade aos pobres e restituir quatro vezes. Jesus: hoje a salvação entrou nesta casa… o Filho do Homem veio buscar e salvar o que se havia perdido. <button type="button" class="ref" data-ref="lc19810">Lucas 19:8-10</button></p>
+      <h2 class="sec">O oficial romano</h2>
+      <p>Um oficial pediu cura para o empregado, sem que Jesus precisasse ir à casa: bastava ordenar. Jesus admirou aquela fé e disse que muitos virão do Oriente e do Ocidente e se sentarão à mesa no Reino. <button type="button" class="ref" data-ref="mt811">Mateus 8:11</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-32">‹ Aula 32</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-34">Aula 34 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-34">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 34 · Crianças</div>
+      <h1>A receptividade de Deus</h1>
+      <p class="subtitle">O pai amoroso · a ovelha perdida</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>O filho</h2><p><button type="button" class="ref" data-ref="lc152024">Lucas 15:20-24</button></p></div>
+      <div class="card"><h2>A ovelha</h2><p><button type="button" class="ref" data-ref="lc1547">Lucas 15:4-7</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>A moeda perdida · o pai amoroso · a ovelha perdida: Lucas 15</p></div>
+      <p>Jesus ficava feliz em conversar com qualquer pessoa. Os fariseus não gostavam. Então ele contou parábolas sobre a alegria de Deus quando os perdidos são achados.</p>
+      <h2 class="sec">O pai amoroso</h2>
+      <p>O filho mais novo pediu a herança, partiu, perdeu tudo e voltou disposto a ser empregado. O pai correu, abraçou e beijou. “Este meu filho estava morto e reviveu; tinha-se perdido e foi achado.” <button type="button" class="ref" data-ref="lc152024">Lucas 15:20-24</button></p>
+      <p>O irmão mais velho ficou zangado com a festa. O pai explicou: tudo o que eu tenho é teu — mas era preciso alegrar-se.</p>
+      <h2 class="sec">A ovelha perdida</h2>
+      <p>Quem tem cem ovelhas e perde uma não vai procurá-la? Quando a acha, chama os amigos: alegrai-vos. Assim há alegria no céu por um pecador que se arrepende. <button type="button" class="ref" data-ref="lc1547">Lucas 15:4-7</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-33">‹ Aula 33</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-35">Aula 35 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-35">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 35 · Crianças</div>
+      <h1>Quem é Jesus?</h1>
+      <p class="subtitle">A confissão de Pedro · a transfiguração</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Leitura</h2><p><button type="button" class="ref" data-ref="mt161516">Mateus 16:15-16</button></p></div>
+      <div class="card"><h2>A voz</h2><p><button type="button" class="ref" data-ref="mt175">Mateus 17:5</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2><p>Jesus, o Messias: Mateus 16 · Marcos 8 · Lucas 9 · A transfiguração: Mateus 17 · Marcos 9 · Lucas 9</p></div>
+      <p>Jesus perguntou: “E vós, quem dizeis que eu sou?” Simão Pedro: “Tu és o Cristo, o Filho do Deus vivo.” <button type="button" class="ref" data-ref="mt161516">Mateus 16:15-16</button></p>
+      <p>Jesus ficou contente: esta confissão seria a pedra. Mas não queria que saíssem contando ainda. Explicou que o Messias iria sofrer e morrer.</p>
+      <h2 class="sec">A transfiguração</h2>
+      <p>Poucos dias depois, Pedro, Tiago e João viram Jesus no monte: o rosto como o sol, roupas brancas como a luz. Moisés e Elias conversavam com ele. Uma nuvem, e a voz: “Este é o meu amado Filho, em quem me comprazo; escutai-o.” <button type="button" class="ref" data-ref="mt175">Mateus 17:5</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-34">‹ Aula 34</a><a class="top-link" href="#criancas">Lista</a><a class="top-link" href="#crianca-36">Aula 36 ›</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-crianca-36">
+  <div class="wrap">
+    <div class="top">
+      <a href="#criancas">Lista</a>
+      <div class="grow"></div>
+      <button type="button" data-zoom="-">A−</button>
+      <button type="button" data-zoom="+">A+</button>
+    </div>
+    <header class="hero">
+      <div class="badge">Aula 36 · Crianças</div>
+      <h1>Jesus se descreve</h1>
+      <p class="subtitle">Eu sou…</p>
+    </header>
+    <div class="meta-grid">
+      <div class="card"><h2>Pão e luz</h2><p><button type="button" class="ref" data-ref="jo635">João 6:35</button> · <button type="button" class="ref" data-ref="jo812">João 8:12</button></p></div>
+      <div class="card"><h2>Caminho</h2><p><button type="button" class="ref" data-ref="jo146">João 14:6</button></p></div>
+    </div>
+    <article>
+      <div class="saiba"><h2>Saiba mais</h2>
+      <p>Pão da vida: João 6 · Luz: João 8 · Bom pastor: João 10 · Ressurreição: João 11 · Caminho: João 14 · Videira: João 15</p></div>
+      <p>No Evangelho de João, Jesus diz várias vezes “Eu sou”.</p>
+      <p>Eu sou o pão da vida. Quem vem a mim nunca terá fome. <button type="button" class="ref" data-ref="jo635">João 6:35</button></p>
+      <p>Eu sou a luz do mundo; quem me segue não andará em trevas. <button type="button" class="ref" data-ref="jo812">João 8:12</button></p>
+      <p>Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá. <button type="button" class="ref" data-ref="jo112526">João 11:25-26</button></p>
+      <p>Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim. <button type="button" class="ref" data-ref="jo146">João 14:6</button></p>
+      <p>Eu sou a videira verdadeira… quem está em mim, e eu nele, esse dá muito fruto; sem mim nada podeis fazer. <button type="button" class="ref" data-ref="jo1515">João 15:1,5</button></p>
+    </article>
+    <div class="pager"><a class="top-link" href="#crianca-35">‹ Aula 35</a><a class="top-link" href="#criancas">Lista</a></div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <button type="button" class="x" id="fechar" aria-label="Fechar">×</button>
+    <h2 id="ov-t">Versículo</h2>
+    <div id="ov-b"></div>
+  </div>
+</div>
+
+  <script>var VERSOS_DB = {};</script>
+  <script>
+Object.assign(VERSOS_DB, {
+  "mt1339": {
+    titulo: "Mateus 13:3-9",
+    url: "https://www.bibliaonline.com.br/arc/mt/13/3-9",
+    html: "<p><strong>3</strong> E falou-lhe de muitas coisas por parábolas, dizendo: Eis que o semeador saiu a semear.</p><p><strong>4</strong> E, quando semeava, uma parte da semente caiu junto do caminho, e vieram as aves e comeram-na.</p><p><strong>5</strong> E outra parte caiu em pedregais, onde não havia terra bastante, e logo nasceu, porque não tinha terra funda.</p><p><strong>6</strong> Mas, vindo o sol, queimou-se e secou-se, porque não tinha raiz.</p><p><strong>7</strong> E outra caiu entre espinhos, e os espinhos cresceram e sufocaram-na.</p><p><strong>8</strong> E outra caiu em boa terra e deu fruto: um, a cem, outro, a sessenta, e outro, a trinta.</p><p><strong>9</strong> Quem tem ouvidos para ouvir, ouça.</p>"
+  },
+  "mt1323": {
+    titulo: "Mateus 13:23",
+    url: "https://www.bibliaonline.com.br/arc/mt/13/23",
+    html: "<p><strong>23</strong> Mas o que foi semeado em boa terra é o que ouve e compreende a palavra; e dá fruto, e um produz cem, outro, sessenta, e outro, trinta.</p>"
+  },
+  "mc104345": {
+    titulo: "Marcos 10:43-45",
+    url: "https://www.bibliaonline.com.br/arc/mc/10/43-45",
+    html: "<p><strong>43</strong> Mas entre vós não será assim; antes, qualquer que, entre vós, quiser ser grande será vosso serviçal,</p><p><strong>44</strong> e qualquer que, dentre vós, quiser ser o primeiro será servo de todos.</p><p><strong>45</strong> Porque o Filho do Homem também não veio para ser servido, mas para servir e dar a sua vida em resgate de muitos.</p>"
+  },
+  "mt184": {
+    titulo: "Mateus 18:4",
+    url: "https://www.bibliaonline.com.br/arc/mt/18/4",
+    html: "<p><strong>4</strong> Portanto, aquele que se tornar humilde como este menino, esse é o maior no Reino dos céus.</p>"
+  },
+  "mt182122": {
+    titulo: "Mateus 18:21-22",
+    url: "https://www.bibliaonline.com.br/arc/mt/18/21-22",
+    html: "<p><strong>21</strong> Então, Pedro, aproximando-se dele, disse: Senhor, até quantas vezes pecará meu irmão contra mim, e eu lhe perdoarei? Até sete?</p><p><strong>22</strong> Jesus lhe disse: Não te digo que até sete, mas até setenta vezes sete.</p>"
+  },
+  "lc181014": {
+    titulo: "Lucas 18:10-14",
+    url: "https://www.bibliaonline.com.br/arc/lc/18/10-14",
+    html: "<p><strong>10</strong> Dois homens subiram ao templo para orar: um, fariseu, e o outro, publicano.</p><p><strong>11</strong> O fariseu, posto em pé, orava de si para si desta maneira: Ó Deus, graças te dou, porque não sou como os demais homens, roubadores, injustos e adúlteros, nem ainda como este publicano.</p><p><strong>12</strong> Jejuo duas vezes na semana e dou os dízimos de tudo quanto possuo.</p><p><strong>13</strong> O publicano, porém, estando em pé, de longe, nem ainda queria levantar os olhos ao céu, mas batia no peito, dizendo: Ó Deus, tem misericórdia de mim, pecador!</p><p><strong>14</strong> Digo-vos que este desceu justificado para sua casa, e não aquele; porque qualquer que a si mesmo se exalta será humilhado, e qualquer que a si mesmo se humilha será exaltado.</p>"
+  },
+  "mt65": {
+    titulo: "Mateus 6:5-6",
+    url: "https://www.bibliaonline.com.br/arc/mt/6/5-6",
+    html: "<p><strong>5</strong> E, quando orares, não sejas como os hipócritas, pois se comprazem em orar em pé nas sinagogas e às esquinas das ruas, para serem vistos pelos homens. Em verdade vos digo que já receberam o seu galardão.</p><p><strong>6</strong> Mas tu, quando orares, entra no teu aposento e, fechando a tua porta, ora a teu Pai, que está em secreto; e teu Pai, que vê em secreto, te recompensará publicamente.</p>"
+  },
+  "fp21011": {
+    titulo: "Filipenses 2:10-11",
+    url: "https://www.bibliaonline.com.br/arc/fp/2/10-11",
+    html: "<p><strong>10</strong> para que ao nome de Jesus se dobre todo joelho dos que estão nos céus, e na terra, e debaixo da terra,</p><p><strong>11</strong> e toda língua confesse que Jesus Cristo é o Senhor, para glória de Deus Pai.</p>"
+  },
+  "mt517": {
+    titulo: "Mateus 5:17",
+    url: "https://www.bibliaonline.com.br/arc/mt/5/17",
+    html: "<p><strong>17</strong> Não cuideis que vim destruir a lei ou os profetas; não vim ab-rogar, mas cumprir.</p>"
+  },
+  "mt54344": {
+    titulo: "Mateus 5:43-44",
+    url: "https://www.bibliaonline.com.br/arc/mt/5/43-44",
+    html: "<p><strong>43</strong> Ouvistes que foi dito: Amarás o teu próximo e aborrecerás o teu inimigo.</p><p><strong>44</strong> Eu, porém, vos digo: Amai a vossos inimigos, bendizei os que vos maldizem, fazei bem aos que vos odeiam e orai pelos que vos maltratam e vos perseguem,</p>"
+  },
+  "lc2334": {
+    titulo: "Lucas 23:34",
+    url: "https://www.bibliaonline.com.br/arc/lc/23/34",
+    html: "<p><strong>34</strong> E dizia Jesus: Pai, perdoa-lhes, porque não sabem o que fazem. E, repartindo as suas vestes, lançaram sortes.</p>"
+  },
+  "mc72022": {
+    titulo: "Marcos 7:20-22",
+    url: "https://www.bibliaonline.com.br/arc/mc/7/20-22",
+    html: "<p><strong>20</strong> E dizia: O que sai do homem, isso contamina o homem.</p><p><strong>21</strong> Porque do interior do coração dos homens saem os maus pensamentos, os adultérios, as fornicações, os homicídios,</p><p><strong>22</strong> os furtos, a avareza, as maldades, o engano, o desonesto, a inveja, a blasfêmia, a soberba, a loucura.</p>"
+  },
+  "mt212832": {
+    titulo: "Mateus 21:28-32",
+    url: "https://www.bibliaonline.com.br/arc/mt/21/28-32",
+    html: "<p><strong>28</strong> Mas que vos parece? Um homem tinha dois filhos e, dirigindo-se ao primeiro, disse: Filho, vai trabalhar hoje na minha vinha.</p><p><strong>29</strong> Ele, porém, respondendo, disse: Não quero. Mas, depois, arrependendo-se, foi.</p><p><strong>30</strong> E, dirigindo-se ao segundo, falou-lhe de igual modo; e, respondendo ele, disse: Eu vou, senhor; e não foi.</p><p><strong>31</strong> Qual dos dois fez a vontade do pai? Disseram-lhe eles: O primeiro. Disse-lhes Jesus: Em verdade vos digo que os publicanos e as meretrizes entram adiante de vós no Reino de Deus.</p><p><strong>32</strong> Porque João veio a vós no caminho de justiça, e não lhe destes crédito, mas os publicanos e as meretrizes lho deram; vós, porém, vendo isso, nem depois vos arrependestes para lhe dar crédito.</p>"
+  },
+  "lc102537": {
+    titulo: "Lucas 10:25-37",
+    url: "https://www.bibliaonline.com.br/arc/lc/10/25-37",
+    html: "<p><strong>25</strong> E eis que se levantou um certo doutor da lei, tentando-o e dizendo: Mestre, que farei para herdar a vida eterna?</p><p><strong>26</strong> E ele lhe disse: Que está escrito na lei? Como lês?</p><p><strong>27</strong> E, respondendo ele, disse: Amarás ao Senhor, teu Deus, de todo o teu coração, e de toda a tua alma, e de todas as tuas forças, e de todo o teu entendimento e ao teu próximo como a ti mesmo.</p><p><strong>28</strong> E disse-lhe: Respondeste bem; faze isso e viverás.</p><p><strong>29</strong> Ele, porém, querendo justificar-se a si mesmo, disse a Jesus: E quem é o meu próximo?</p><p><strong>30</strong> E, respondendo Jesus, disse: Descia um homem de Jerusalém para Jericó, e caiu nas mãos dos salteadores, os quais o despojaram e, espancando-o, se retiraram, deixando-o meio morto.</p><p><strong>31</strong> E, ocasionalmente, descia pelo mesmo caminho certo sacerdote; e, vendo-o, passou de largo.</p><p><strong>32</strong> E, de igual modo, também um levita, chegando àquele lugar e vendo-o, passou de largo.</p><p><strong>33</strong> Mas um samaritano que ia de viagem chegou ao pé dele e, vendo-o, moveu-se de íntima compaixão;</p><p><strong>34</strong> e, aproximando-se, atou-lhe as feridas, deitando-lhes azeite e vinho; e, pondo-o sobre a sua cavalgadura, levou-o para uma estalagem e cuidou dele;</p><p><strong>35</strong> e, outro dia, partindo, tirou dois dinheiros, e deu-os ao hospedeiro, e disse-lhe: Cuida dele, e tudo o que de mais gastares eu to pagarei quando voltar.</p><p><strong>36</strong> Qual, pois, destes três te parece que foi o próximo daquele que caiu nas mãos dos salteadores?</p><p><strong>37</strong> E ele disse: O que usou de misericórdia para com ele. Disse, pois, Jesus: Vai e faze da mesma maneira.</p>"
+  },
+  "dt65": {
+    titulo: "Deuteronômio 6:5",
+    url: "https://www.bibliaonline.com.br/arc/dt/6/5",
+    html: "<p><strong>5</strong> Amarás, pois, o Senhor, teu Deus, de todo o teu coração, e de toda a tua alma, e de todo o teu poder.</p>"
+  },
+  "lv1918": {
+    titulo: "Levítico 19:18",
+    url: "https://www.bibliaonline.com.br/arc/lv/19/18",
+    html: "<p><strong>18</strong> Não te vingarás, nem guardarás ira contra os filhos do teu povo; mas amarás o teu próximo como a ti mesmo. Eu sou o Senhor.</p>"
+  },
+  "jo410": {
+    titulo: "João 4:10",
+    url: "https://www.bibliaonline.com.br/arc/jo/4/10",
+    html: "<p><strong>10</strong> Jesus respondeu e disse-lhe: Se tu conheceras o dom de Deus e quem é o que te diz: Dá-me de beber, tu lhe pedirias, e ele te daria água viva.</p>"
+  },
+  "jo423": {
+    titulo: "João 4:23",
+    url: "https://www.bibliaonline.com.br/arc/jo/4/23",
+    html: "<p><strong>23</strong> Mas a hora vem, e agora é, em que os verdadeiros adoradores adorarão o Pai em espírito e em verdade, porque o Pai procura a tais que assim o adorem.</p>"
+  },
+  "jo81711": {
+    titulo: "João 8:7,10-11",
+    url: "https://www.bibliaonline.com.br/arc/jo/8/7,10-11",
+    html: "<p><strong>7</strong> E, como insistissem, perguntando-lhe, endireitou-se e disse-lhes: Aquele que dentre vós está sem pecado seja o primeiro que atire pedra contra ela.</p><p><strong>10</strong> E, endireitando-se Jesus e não vendo ninguém mais do que a mulher, disse-lhe: Mulher, onde estão aqueles teus acusadores? Ninguém te condenou?</p><p><strong>11</strong> E ela disse: Ninguém, Senhor. E disse-lhe Jesus: Nem eu também te condeno; vai-te e não peques mais.</p>"
+  },
+  "lc19810": {
+    titulo: "Lucas 19:8-10",
+    url: "https://www.bibliaonline.com.br/arc/lc/19/8-10",
+    html: "<p><strong>8</strong> E, levantando-se Zaqueu, disse ao Senhor: Senhor, eis que eu dou aos pobres metade dos meus bens; e, se nalguma coisa tenho defraudado alguém, o restituo quadruplicado.</p><p><strong>9</strong> E disse-lhe Jesus: Hoje veio a salvação a esta casa, pois também este é filho de Abraão.</p><p><strong>10</strong> Porque o Filho do Homem veio buscar e salvar o que se havia perdido.</p>"
+  },
+  "mt811": {
+    titulo: "Mateus 8:11",
+    url: "https://www.bibliaonline.com.br/arc/mt/8/11",
+    html: "<p><strong>11</strong> Mas eu vos digo que muitos virão do Oriente e do Ocidente e assentar-se-ão à mesa com Abraão, e Isaque, e Jacó, no Reino dos céus;</p>"
+  },
+  "lc152024": {
+    titulo: "Lucas 15:20-24",
+    url: "https://www.bibliaonline.com.br/arc/lc/15/20-24",
+    html: "<p><strong>20</strong> E, levantando-se, foi para seu pai. E, quando ainda estava longe, viu-o seu pai, e se moveu de íntima compaixão, e, correndo, lançou-se-lhe ao pescoço, e o beijou.</p><p><strong>21</strong> E o filho lhe disse: Pai, pequei contra o céu e perante ti e já não sou digno de ser chamado teu filho.</p><p><strong>22</strong> Mas o pai disse aos seus servos: Trazei depressa a melhor roupa, e vesti-lho, e ponde-lhe um anel na mão e alparcas nos pés,</p><p><strong>23</strong> e trazei o bezerro cevado, e matai-o; e comamos e alegremo-nos,</p><p><strong>24</strong> porque este meu filho estava morto e reviveu; tinha-se perdido e foi achado. E começaram a alegrar-se.</p>"
+  },
+  "lc1547": {
+    titulo: "Lucas 15:4-7",
+    url: "https://www.bibliaonline.com.br/arc/lc/15/4-7",
+    html: "<p><strong>4</strong> Que homem dentre vós, tendo cem ovelhas e perdendo uma delas, não deixa no deserto as noventa e nove e não vai após a perdida até que venha a achá-la?</p><p><strong>5</strong> E, achando-a, a põe sobre os ombros, cheio de júbilo;</p><p><strong>6</strong> e, chegando a casa, convoca os amigos e vizinhos, dizendo-lhes: Alegrai-vos comigo, porque já achei a minha ovelha perdida.</p><p><strong>7</strong> Digo-vos que assim haverá alegria no céu por um pecador que se arrepende, mais do que por noventa e nove justos, que não necessitam de arrependimento.</p>"
+  },
+  "mt161516": {
+    titulo: "Mateus 16:15-16",
+    url: "https://www.bibliaonline.com.br/arc/mt/16/15-16",
+    html: "<p><strong>15</strong> Disse-lhes ele: E vós, quem dizeis que eu sou?</p><p><strong>16</strong> E Simão Pedro, respondendo, disse: Tu és o Cristo, o Filho do Deus vivo.</p>"
+  },
+  "mt175": {
+    titulo: "Mateus 17:5",
+    url: "https://www.bibliaonline.com.br/arc/mt/17/5",
+    html: "<p><strong>5</strong> E, estando ele ainda a falar, eis que uma nuvem luminosa os cobriu. E da nuvem saiu uma voz que dizia: Este é o meu amado Filho, em quem me comprazo; escutai-o.</p>"
+  },
+  "jo635": {
+    titulo: "João 6:35",
+    url: "https://www.bibliaonline.com.br/arc/jo/6/35",
+    html: "<p><strong>35</strong> E Jesus lhes disse: Eu sou o pão da vida; aquele que vem a mim não terá fome; e quem crê em mim nunca terá sede.</p>"
+  },
+  "jo812": {
+    titulo: "João 8:12",
+    url: "https://www.bibliaonline.com.br/arc/jo/8/12",
+    html: "<p><strong>12</strong> Falou-lhes, pois, Jesus outra vez, dizendo: Eu sou a luz do mundo; quem me segue não andará em trevas, mas terá a luz da vida.</p>"
+  },
+  "jo112526": {
+    titulo: "João 11:25-26",
+    url: "https://www.bibliaonline.com.br/arc/jo/11/25-26",
+    html: "<p><strong>25</strong> Disse-lhe Jesus: Eu sou a ressurreição e a vida; quem crê em mim, ainda que esteja morto, viverá;</p><p><strong>26</strong> e todo aquele que vive e crê em mim nunca morrerá. Crês tu isto?</p>"
+  },
+  "jo146": {
+    titulo: "João 14:6",
+    url: "https://www.bibliaonline.com.br/arc/jo/14/6",
+    html: "<p><strong>6</strong> Disse-lhe Jesus: Eu sou o caminho, e a verdade, e a vida. Ninguém vem ao Pai senão por mim.</p>"
+  },
+  "jo1515": {
+    titulo: "João 15:1,5",
+    url: "https://www.bibliaonline.com.br/arc/jo/15/1,5",
+    html: "<p><strong>1</strong> Eu sou a videira verdadeira, e meu Pai é o lavrador.</p><p><strong>5</strong> Eu sou a videira, vós, as varas; quem está em mim, e eu nele, esse dá muito fruto, porque sem mim nada podeis fazer.</p>"
+  }
+});
+  </script>
+  <script>
+Object.assign(VERSOS_DB, {
+  "dt171720": {
+    titulo: "Deuteronômio 17:17-20",
+    url: "https://www.bibliaonline.com.br/arc/dt/17/17-20",
+    html: "<p><strong>17</strong> Tampouco para si multiplicará mulheres, para que o seu coração se não desvie; nem prata nem ouro multiplicará muito para si.</p><p><strong>18</strong> Será também que, quando se assentar sobre o trono do seu reino, então, escreverá para si um traslado desta lei num livro, do que está diante dos sacerdotes levitas.</p><p><strong>19</strong> E o terá consigo e nele lerá todos os dias da sua vida, para que aprenda a temer ao Senhor, seu Deus, para guardar todas as palavras desta lei e estes estatutos, para fazê-los.</p><p><strong>20</strong> Para que o seu coração não se levante sobre os seus irmãos e não se aparte do mandamento, nem para a direita nem para a esquerda; para que prolongue os dias no seu reino, ele e seus filhos no meio de Israel.</p>"
+  },
+  "mt2016": {
+    titulo: "Mateus 20:16",
+    url: "https://www.bibliaonline.com.br/arc/mt/20/16",
+    html: "<p><strong>16</strong> Assim, os derradeiros serão primeiros, e os primeiros, derradeiros, porque muitos são chamados, mas poucos, escolhidos.</p>"
+  },
+  "lc14811": {
+    titulo: "Lucas 14:8-11",
+    url: "https://www.bibliaonline.com.br/arc/lc/14/8-11",
+    html: "<p><strong>8</strong> Quando por alguém fores convidado às bodas, não te assentes no primeiro lugar, para que não aconteça que esteja convidado outro mais digno do que tu,</p><p><strong>9</strong> e, vindo o que te convidou a ti e a ele, te diga: Dá o lugar a este; e então, com vergonha, tenhas de tomar o derradeiro lugar.</p><p><strong>10</strong> Mas, quando fores convidado, vai e assenta-te no derradeiro lugar, para que, quando vier o que te convidou, te diga: Amigo, assenta-te mais para cima. Então, terás honra diante dos que estiverem contigo à mesa.</p><p><strong>11</strong> Porquanto, qualquer que a si mesmo se exaltar será humilhado, e aquele que a si mesmo se humilhar será exaltado.</p>"
+  },
+  "lc620212425": {
+    titulo: "Lucas 6:20-21,24-25",
+    url: "https://www.bibliaonline.com.br/arc/lc/6/20,21,24-25",
+    html: "<p><strong>20</strong> E, levantando ele os olhos para os seus discípulos, dizia: Bem-aventurados vós, os pobres, porque vosso é o Reino de Deus.</p><p><strong>21</strong> Bem-aventurados vós, que agora tendes fome, porque sereis fartos. Bem-aventurados vós, que agora chorais, porque haveis de rir.</p><p><strong>24</strong> Mas ai de vós, ricos! Porque já tendes a vossa consolação.</p><p><strong>25</strong> Ai de vós, os que estais fartos, porque tereis fome! Ai de vós, os que agora rides, porque vos lamentareis e chorareis!</p>"
+  },
+  "mt61921": {
+    titulo: "Mateus 6:19-21",
+    url: "https://www.bibliaonline.com.br/arc/mt/6/19-21",
+    html: "<p><strong>19</strong> Não ajunteis tesouros na terra, onde a traça e a ferrugem tudo consomem, e onde os ladrões minam e roubam.</p><p><strong>20</strong> Mas ajuntai tesouros no céu, onde nem a traça nem a ferrugem consomem, e onde os ladrões não minam, nem roubam.</p><p><strong>21</strong> Porque onde estiver o vosso tesouro, aí estará também o vosso coração.</p>"
+  },
+  "mc102325": {
+    titulo: "Marcos 10:23-25",
+    url: "https://www.bibliaonline.com.br/arc/mc/10/23-25",
+    html: "<p><strong>23</strong> Então, Jesus, olhando ao redor, disse aos seus discípulos: Quão dificilmente entrarão no Reino de Deus os que têm riquezas!</p><p><strong>24</strong> E os discípulos se admiraram destas suas palavras; mas Jesus, tornando a falar, disse-lhes: Filhos, quão difícil é, para os que confiam nas riquezas, entrar no Reino de Deus!</p><p><strong>25</strong> É mais fácil passar um camelo pelo fundo de uma agulha do que entrar um rico no Reino de Deus.</p>"
+  },
+  "lc121621": {
+    titulo: "Lucas 12:16-21",
+    url: "https://www.bibliaonline.com.br/arc/lc/12/16-21",
+    html: "<p><strong>16</strong> E propôs-lhes uma parábola, dizendo: a herdade de um homem rico tinha produzido com abundância.</p><p><strong>17</strong> E arrazoava ele entre si, dizendo: Que farei? Não tenho onde recolher os meus frutos.</p><p><strong>18</strong> E disse: Farei isto: derribarei os meus celeiros, e edificarei outros maiores, e ali recolherei todas as minhas novidades e os meus bens;</p><p><strong>19</strong> e direi à minha alma: alma, tens em depósito muitos bens, para muitos anos; descansa, come, bebe e folga.</p><p><strong>20</strong> Mas Deus lhe disse: Louco, esta noite te pedirão a tua alma, e o que tens preparado para quem será?</p><p><strong>21</strong> Assim é aquele que para si ajunta tesouros e não é rico para com Deus.</p>"
+  },
+  "mt62533": {
+    titulo: "Mateus 6:25-33",
+    url: "https://www.bibliaonline.com.br/arc/mt/6/25-33",
+    html: "<p><strong>25</strong> Por isso, vos digo: não andeis cuidadosos quanto à vossa vida, pelo que haveis de comer ou pelo que haveis de beber; nem quanto ao vosso corpo, pelo que haveis de vestir. Não é a vida mais do que o mantimento, e o corpo, mais do que a vestimenta?</p><p><strong>26</strong> Olhai para as aves do céu, que não semeiam, nem segam, nem ajuntam em celeiros; e vosso Pai celestial as alimenta. Não tendes vós muito mais valor do que elas?</p><p><strong>27</strong> E qual de vós poderá, com todos os seus cuidados, acrescentar um côvado à sua estatura?</p><p><strong>28</strong> E, quanto ao vestuário, porque andais solícitos? Olhai para os lírios do campo, como eles crescem; não trabalham, nem fiam.</p><p><strong>29</strong> E eu vos digo que nem mesmo Salomão, em toda a sua glória, se vestiu como qualquer deles.</p><p><strong>30</strong> Pois, se Deus assim veste a erva do campo, que hoje existe e amanhã é lançada no forno, não vos vestirá muito mais a vós, homens de pequena fé?</p><p><strong>31</strong> Não andeis, pois, inquietos, dizendo: Que comeremos ou que beberemos ou com que nos vestiremos?</p><p><strong>32</strong> (Porque todas essas coisas os gentios procuram.) Decerto, vosso Pai celestial bem sabe que necessitais de todas essas coisas;</p><p><strong>33</strong> Mas buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.</p>"
+  },
+  "mt6913": {
+    titulo: "Mateus 6:9-13",
+    url: "https://www.bibliaonline.com.br/arc/mt/6/9-13",
+    html: "<p><strong>9</strong> Portanto, vós orareis assim: Pai nosso, que estás nos céus, santificado seja o teu nome.</p><p><strong>10</strong> Venha o teu Reino. Seja feita a tua vontade, tanto na terra como no céu.</p><p><strong>11</strong> O pão nosso de cada dia dá-nos hoje.</p><p><strong>12</strong> Perdoa-nos as nossas dívidas, assim como nós perdoamos aos nossos devedores.</p><p><strong>13</strong> E não nos induzas à tentação, mas livra-nos do mal; porque teu é o Reino, e o poder, e a glória, para sempre. Amém!</p>"
+  },
+  "lc1124": {
+    titulo: "Lucas 11:2-4",
+    url: "https://www.bibliaonline.com.br/arc/lc/11/2-4",
+    html: "<p><strong>2</strong> E ele lhes disse: Quando orardes, dizei: Pai, santificado seja o teu nome; venha o teu Reino;</p><p><strong>3</strong> dá-nos cada dia o nosso pão cotidiano;</p><p><strong>4</strong> perdoa-nos os nossos pecados, pois também nós perdoamos a qualquer que nos deve; e não nos conduzas em tentação, mas livra-nos do mal.</p>"
+  }
+});
+  </script>
+<script>
+(function () {
+  var body = document.body;
+  var overlay = document.getElementById("overlay");
+  var fs = 18;
+  function tema(t) {
+    body.className = t;
+  }
+  function show(id) {
+    document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("on"); });
+    var el = document.getElementById(id);
+    if (el) el.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    var h = (location.hash || "#inicio").replace("#", "");
+    overlay.classList.remove("on");
+    if (h === "" || h === "inicio") { tema("tema-home"); show("view-home"); return; }
+    if (h === "adultos") { tema("tema-adultos"); show("view-adultos"); return; }
+    if (h === "criancas") { tema("tema-kids"); show("view-criancas"); return; }
+    if (h === "aula-adultos") { tema("tema-adultos"); show("view-aula-adultos"); return; }
+    if (h.indexOf("crianca-") === 0) { tema("tema-kids"); show("view-" + h); return; }
+    tema("tema-home"); show("view-home");
+  }
+  function zoom(d) {
+    fs = Math.max(16, Math.min(24, fs + d));
+    document.documentElement.style.fontSize = fs + "px";
+  }
+  document.addEventListener("click", function (e) {
+    var z = e.target.getAttribute && e.target.getAttribute("data-zoom");
+    if (z) { zoom(z === "+" ? 1 : -1); return; }
+    var ref = e.target.getAttribute && e.target.getAttribute("data-ref");
+    if (ref || (e.target.hasAttribute && e.target.hasAttribute("data-open"))) {
+      var db = (typeof VERSOS_DB !== "undefined" && VERSOS_DB[ref]) || null;
+      document.getElementById("ov-t").textContent = db ? db.titulo : (e.target.textContent || "Versículo");
+      document.getElementById("ov-b").innerHTML = db ? db.html : "<p>Faixa não cadastrada.</p>";
+      if (!overlay.classList.contains("on")) history.pushState({verso:1}, "", location.href);
+      overlay.classList.add("on");
+      return;
+    }
+  });
+  document.getElementById("fechar").onclick = function () { overlay.classList.remove("on"); };
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.classList.remove("on"); });
+  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", function () {
+    if (overlay.classList.contains("on")) {
+      overlay.classList.remove("on");
+      history.pushState(null, "", location.hash || "#inicio");
+    }
+  });
+  route();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then(function (reg) {
+    if (reg.update) reg.update();
+  }).catch(function () {});
+}
+</script>
+</body>
+</html>
