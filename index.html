@@ -235,6 +235,15 @@ blockquote { margin:.8rem 0; padding:.7rem .9rem; background: var(--chip); borde
   width: 36px; height: 36px; border-radius: 50%;
   cursor: pointer; font-size: 1.1rem;
 }
+
+.card.locked { opacity: .58; }
+.card.locked .go { opacity: .3; }
+.lock-note { display: block; margin-top: .3rem; font-size: .75rem; color: var(--muted); }
+#rev-bar {
+  background: #8a4b12; color: #fff; text-align: center;
+  padding: .45rem .8rem; font-size: .82rem;
+}
+
 .demo { font-size: .8rem; color: var(--muted); margin-top: 18px; text-align: center; }
 </style>
 </head>
@@ -267,7 +276,7 @@ blockquote { margin:.8rem 0; padding:.7rem .9rem; background: var(--chip); borde
           </div>
         </a>
       </div>
-      <p class="nota">EBIPEP 2027 · o app de 2026 (1 a 24) não mudou</p>
+      <p class="nota">Primeira aula (adultos 13 e crianças 25): 29/12 às 22h</p>
     </div>
   </div>
 </section>
@@ -283,7 +292,7 @@ blockquote { margin:.8rem 0; padding:.7rem .9rem; background: var(--chip); borde
     <header class="hero">
       <div class="tipo">Jovens e adultos · 2027</div>
       <h1>Batismo</h1>
-      <p>Aulas 13 a 24 · toque no cobre para a ARC.</p>
+      <p>Primeira aula: 29/12 às 22h. Depois, terça 22h.</p>
     </header>
     <div class="grid">
       <a class="card" href="#adulto-13">
@@ -361,7 +370,7 @@ blockquote { margin:.8rem 0; padding:.7rem .9rem; background: var(--chip); borde
     <header class="hero">
       <div class="tipo">Crianças · 2027</div>
       <h1>A vida de Jesus</h1>
-      <p>Aulas 25 a 36 · toque no azul para a ARC.</p>
+      <p>Primeira aula: 29/12 às 22h. Depois, terça 22h.</p>
     </header>
     <div class="grid">
       <a class="card" href="#crianca-25">
@@ -1309,10 +1318,67 @@ Object.assign(VERSOS_DB, {
   var body = document.body;
   var overlay = document.getElementById("overlay");
   var fs = 18;
+  var T1 = Date.UTC(2026, 11, 30, 1, 0, 0);
+  function isDiretor() {
+    try { return new URLSearchParams(location.search).get("diretor") === "1"; }
+    catch (e) { return false; }
+  }
+  function withQuery(hash) {
+    return (isDiretor() ? "?diretor=1" : "") + hash;
+  }
+  function unlockAt(n, kind) {
+    n = parseInt(n, 10);
+    if (kind === "c") return T1 + (n - 25) * 7 * 24 * 3600 * 1000;
+    return T1 + (n - 13) * 7 * 24 * 3600 * 1000;
+  }
+  function isUnlocked(n, kind) {
+    if (isDiretor()) return true;
+    return Date.now() >= unlockAt(n, kind);
+  }
+  function fmtBRT(ms) {
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(ms));
+  }
+  function markCards() {
+    document.querySelectorAll("a.card[href^='#adulto-'], a.card[href^='#crianca-']").forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      var kind = href.indexOf("crianca") >= 0 ? "c" : "a";
+      var n = href.replace("#adulto-", "").replace("#crianca-", "");
+      var note = a.querySelector(".lock-note");
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "lock-note";
+        var box = a.querySelector("div:nth-child(2)") || a;
+        box.appendChild(note);
+      }
+      if (!isUnlocked(n, kind)) {
+        a.classList.add("locked");
+        note.hidden = false;
+        note.textContent = "Libera terça após 22h · " + fmtBRT(unlockAt(n, kind));
+      } else {
+        a.classList.remove("locked");
+        note.hidden = true;
+      }
+    });
+  }
+  function showDiretorBar() {
+    var bar = document.getElementById("rev-bar");
+    if (!isDiretor()) {
+      if (bar) bar.hidden = true;
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "rev-bar";
+      bar.textContent = "Revisão da diretoria — todas as aulas abertas. Não envie este link no grupo.";
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    bar.hidden = false;
+  }
   function tema(t) {
     body.className = t;
   }
   function show(id) {
+    showDiretorBar();
     document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("on"); });
     var el = document.getElementById(id);
     if (el) el.classList.add("on");
@@ -1322,10 +1388,28 @@ Object.assign(VERSOS_DB, {
     var h = (location.hash || "#inicio").replace("#", "");
     overlay.classList.remove("on");
     if (h === "" || h === "inicio") { tema("tema-home"); show("view-home"); return; }
-    if (h === "adultos") { tema("tema-adultos"); show("view-adultos"); return; }
-    if (h === "criancas") { tema("tema-kids"); show("view-criancas"); return; }
-    if (h.indexOf("adulto-") === 0) { tema("tema-adultos"); show("view-" + h); return; }
-    if (h.indexOf("crianca-") === 0) { tema("tema-kids"); show("view-" + h); return; }
+    if (h === "adultos") { tema("tema-adultos"); show("view-adultos"); markCards(); return; }
+    if (h === "criancas") { tema("tema-kids"); show("view-criancas"); markCards(); return; }
+    if (h.indexOf("adulto-") === 0) {
+      var an = h.replace("adulto-", "");
+      if (!isUnlocked(an, "a")) {
+        alert("A aula " + an + " será liberada terça-feira após as 22h.\n" + fmtBRT(unlockAt(an, "a")));
+        history.replaceState(null, "", withQuery("#adultos"));
+        tema("tema-adultos"); show("view-adultos"); markCards();
+        return;
+      }
+      tema("tema-adultos"); show("view-" + h); return;
+    }
+    if (h.indexOf("crianca-") === 0) {
+      var cn = h.replace("crianca-", "");
+      if (!isUnlocked(cn, "c")) {
+        alert("A aula " + cn + " será liberada terça-feira após as 22h.\n" + fmtBRT(unlockAt(cn, "c")));
+        history.replaceState(null, "", withQuery("#criancas"));
+        tema("tema-kids"); show("view-criancas"); markCards();
+        return;
+      }
+      tema("tema-kids"); show("view-" + h); return;
+    }
     tema("tema-home"); show("view-home");
   }
   function zoom(d) {
@@ -1365,5 +1449,6 @@ if ("serviceWorker" in navigator) {
   }).catch(function () {});
 }
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
